@@ -176,7 +176,8 @@ async function updateBotNickname(): Promise<void> {
 }
 
 // Track last known invite code to detect changes
-let lastInviteCode: string | null = undefined;
+// Initialize to "" (not undefined) so the current code is posted on first poll/startup
+let lastInviteCode: string | null = "";
 
 /**
  * Posts a message to the invite code channel when the code changes.
